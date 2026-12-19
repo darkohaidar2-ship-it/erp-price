@@ -1,0 +1,2799 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>جەرد & ERP2 • یەک پەڕە</title>
+  <meta name="description" content="گەڕانی خێرا و ئۆفلاین لە جەرد (بە وردی) و ERP2 (شێوەی پینترێست) لە یەک پەڕەدا" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Jard & ERP2" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <style>
+    :root {
+      --bg: #F6F8FC;
+      --surface: #FFFFFF;
+      --surface-2: #F1F5F9;
+      --primary: #2563EB;
+      --primary-dark: #1D4ED8;
+      --primary-soft: #EFF6FF;
+      --ink: #0F172A;
+      --ink-2: #334155;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --success: #059669;
+      --success-soft: #ECFDF5;
+      --warn: #D97706;
+      --warn-soft: #FFFBEB;
+      --danger: #DC2626;
+      --danger-soft: #FEF2F2;
+      --purple: #7C3AED;
+      --purple-soft: #F5F3FF;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 -10px 36px rgba(15, 23, 42, 0.13);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Noto Kufi Arabic", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: 195px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Light Glass Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top)) 14px 12px;
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    }
+    .brand-badge svg { width: 18px; height: 18px; }
+
+    .brand-title {
+      font-size: 15.5px;
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      direction: ltr;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+    .icon-btn:hover { background: var(--surface-2); border-color: #CBD5E1; }
+    .icon-btn:active { transform: scale(0.94); }
+    .icon-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .icon-btn.stock-active {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .icon-btn svg { width: 18px; height: 18px; stroke-width: 2.1; }
+
+    /* Search Row */
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-field {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    #searchInput {
+      width: 100%;
+      height: 46px;
+      padding: 0 44px 0 42px;
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 500;
+      outline: none;
+      direction: ltr;
+      text-align: left;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    #searchInput:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.10);
+    }
+    #searchInput::placeholder {
+      direction: rtl;
+      text-align: right;
+      color: #94A3B8;
+      font-weight: 400;
+    }
+
+    .search-prefix-icon {
+      position: absolute;
+      right: 13px;
+      color: var(--muted);
+      pointer-events: none;
+      display: flex;
+    }
+    .search-prefix-icon svg { width: 19px; height: 19px; }
+
+    #clearBtn {
+      position: absolute;
+      left: 9px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface-2);
+      color: var(--muted);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    #clearBtn svg { width: 14px; height: 14px; }
+
+    .search-go {
+      height: 46px;
+      width: 48px;
+      border-radius: 13px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      flex-shrink: 0;
+    }
+    .search-go:hover { background: var(--primary-dark); }
+    .search-go:active { transform: scale(0.95); }
+    .search-go svg { width: 20px; height: 20px; }
+
+    /* Quick Jump Pills Bar */
+    .jump-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .jump-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .jump-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .jump-pill:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .jump-pill.jard-pill { border-color: #BFDBFE; background: #EFF6FF; color: #1D4ED8; }
+    .jump-pill.erp-pill { border-color: #DDD6FE; background: #F5F3FF; color: #6D28D9; }
+    .jump-pill .pill-num {
+      background: rgba(255,255,255,0.85);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      direction: ltr;
+    }
+
+    .mini-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      direction: ltr;
+    }
+    .mini-pill.green {
+      color: var(--success);
+      background: var(--success-soft);
+      direction: rtl;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1180px;
+      margin: 14px auto 0;
+      padding: 0 14px;
+    }
+
+    /* Section Headers */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 14px 0 12px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 155px;
+    }
+    .sec-head.jard-head {
+      border-right: 4px solid var(--primary);
+    }
+    .sec-head.erp-head {
+      border-right: 4px solid var(--purple);
+      margin-top: 26px;
+    }
+    .sec-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .sec-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .jard-head .sec-icon { background: var(--primary-soft); color: var(--primary); }
+    .erp-head .sec-icon { background: var(--purple-soft); color: var(--purple); }
+    .sec-icon svg { width: 17px; height: 17px; }
+
+    .sec-title { font-size: 15px; font-weight: 900; color: var(--ink); }
+    .sec-sub { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .sec-count {
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      direction: ltr;
+    }
+    .jard-head .sec-count { background: var(--primary-soft); color: var(--primary); }
+    .erp-head .sec-count { background: var(--purple-soft); color: var(--purple); }
+
+    /* =====================================================================
+       TOP SECTION: DETAILED JARD CARDS
+       ===================================================================== */
+    .jard-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .jard-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    }
+
+    .jard-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+    .jard-card:hover {
+      border-color: #93C5FD;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+    .jard-card.selected {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F5F9FF 100%);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sku-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .sku-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 9px;
+      border-radius: 8px;
+      direction: ltr;
+      word-break: break-all;
+      align-self: flex-start;
+    }
+
+    .cat-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface-2);
+      padding: 2px 8px;
+      border-radius: 6px;
+      align-self: flex-start;
+      direction: ltr;
+    }
+
+    .price-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .price-val {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--success);
+      direction: ltr;
+      white-space: nowrap;
+      line-height: 1.1;
+    }
+    .price-val.zero {
+      color: var(--warn);
+      background: var(--warn-soft);
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .erp-compare-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      direction: ltr;
+      white-space: nowrap;
+    }
+    .erp-compare-tag.ok { color: var(--success); background: var(--success-soft); }
+    .erp-compare-tag.diff { color: var(--danger); background: var(--danger-soft); }
+    .erp-compare-tag.na { color: var(--muted); background: var(--surface-2); }
+
+    .card-name {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      direction: ltr;
+      text-align: left;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    /* Detailed 5-Box Warehouse Stock Grid */
+    .wh-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      background: var(--bg);
+      padding: 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .wh-box {
+      background: var(--surface);
+      border-radius: 9px;
+      padding: 6px 4px;
+      text-align: center;
+      border: 1px solid #EEF2F7;
+    }
+    .wh-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 2px;
+      white-space: nowrap;
+    }
+    .wh-num {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--ink);
+      direction: ltr;
+    }
+    .wh-box.is-total-in { background: var(--success-soft); border-color: #A7F3D0; }
+    .wh-box.is-total-in .wh-num, .wh-box.is-total-in .wh-lbl { color: var(--success); }
+    .wh-box.is-total-out { background: var(--danger-soft); border-color: #FECACA; }
+    .wh-box.is-total-out .wh-num, .wh-box.is-total-out .wh-lbl { color: var(--danger); }
+    .wh-box.is-active { background: var(--primary-soft); border-color: #BFDBFE; }
+    .wh-box.is-active .wh-num { color: var(--primary); }
+    .wh-box.is-wait { background: var(--warn-soft); border-color: #FDE68A; }
+    .wh-box.is-wait .wh-num, .wh-box.is-wait .wh-lbl { color: var(--warn); }
+    .wh-box.is-zero .wh-num { color: #CBD5E1; font-weight: 700; }
+
+    /* =====================================================================
+       BOTTOM SECTION: PINTEREST-STYLE MASONRY ERP2 BOARD
+       ===================================================================== */
+    #setBox {
+      display: none;
+      background: var(--surface);
+      border: 1.5px solid #DDD6FE;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-md);
+    }
+    .set-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .set-code-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--purple);
+      background: var(--purple-soft);
+      padding: 4px 10px;
+      border-radius: 8px;
+      direction: ltr;
+    }
+    .set-total-num {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--success);
+      direction: ltr;
+    }
+    .set-parts { display: flex; flex-direction: column; gap: 6px; }
+    .part-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg);
+      font-size: 13px;
+    }
+    .part-line.warn { background: var(--warn-soft); border: 1px solid #FDE68A; }
+    .part-line.miss { background: var(--danger-soft); border: 1px solid #FECACA; }
+
+    /* True Pinterest Masonry Columns */
+    .pin-masonry {
+      column-count: 2;
+      column-gap: 10px;
+    }
+    @media (min-width: 680px) {
+      .pin-masonry { column-count: 3; column-gap: 12px; }
+    }
+    @media (min-width: 1024px) {
+      .pin-masonry { column-count: 4; column-gap: 14px; }
+    }
+
+    .pin-card {
+      break-inside: avoid;
+      -webkit-column-break-inside: avoid;
+      margin-bottom: 10px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    @media (min-width: 680px) {
+      .pin-card { margin-bottom: 12px; }
+    }
+    .pin-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: #C4B5FD;
+    }
+    .pin-card.selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .pin-banner {
+      padding: 12px 12px 10px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    /* Subtle Pinterest-like soft pastel tones */
+    .tone-0 { background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%); }
+    .tone-1 { background: linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%); }
+    .tone-2 { background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%); }
+    .tone-3 { background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%); }
+    .tone-4 { background: linear-gradient(135deg, #FDF2F8 0%, #FCE7F3 100%); }
+    .tone-5 { background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%); }
+
+    .pin-sku {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      font-weight: 900;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.88);
+      padding: 3px 8px;
+      border-radius: 8px;
+      direction: ltr;
+      word-break: break-all;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+
+    .pin-price {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--success);
+      background: rgba(255, 255, 255, 0.92);
+      padding: 2px 8px;
+      border-radius: 999px;
+      direction: ltr;
+      white-space: nowrap;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+    .pin-price.zero {
+      color: var(--warn);
+      font-size: 13px;
+    }
+
+    .pin-body {
+      padding: 10px 12px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pin-name {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      direction: ltr;
+      text-align: left;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .card-qty-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      display: none;
+      direction: ltr;
+    }
+    .jard-card.selected .card-qty-badge,
+    .pin-card.selected .card-qty-badge { display: inline-flex; }
+
+    .card-btns {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-right: auto;
+    }
+
+    .mini-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .mini-btn:hover { background: var(--surface-2); }
+    .mini-btn:active { transform: scale(0.92); }
+    .mini-btn svg { width: 15px; height: 15px; }
+
+    .mini-btn.add-btn {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .mini-btn.add-btn:hover { background: var(--primary-dark); }
+
+    .pin-card .mini-btn.add-btn {
+      background: var(--purple);
+      border-color: var(--purple);
+    }
+    .pin-card .mini-btn.add-btn:hover { background: #6D28D9; }
+
+    .load-more-wrap { text-align: center; margin: 14px 0 8px; }
+    .load-more-btn {
+      display: none;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 9px 20px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+    .load-more-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    .empty-box {
+      text-align: center;
+      padding: 32px 18px;
+      background: var(--surface);
+      border: 1.5px dashed var(--border);
+      border-radius: 16px;
+      color: var(--muted);
+    }
+    .empty-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 10px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .empty-icon svg { width: 24px; height: 24px; }
+
+    /* =====================================================================
+       SLEEK BOTTOM TASHKILA (COMPOSITION) DOCK
+       ===================================================================== */
+    #tashkilaDock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      display: none;
+      padding: 0 10px calc(10px + env(safe-area-inset-bottom));
+      pointer-events: none;
+    }
+
+    .dock-card {
+      pointer-events: auto;
+      max-width: 1152px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid #CBD5E1;
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .dock-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 15px;
+      background: linear-gradient(90deg, #EFF6FF 0%, #FFFFFF 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dock-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .dock-count-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 900;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dock-summary { min-width: 0; flex: 1; }
+
+    .dock-tashkila-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      direction: ltr;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dock-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .dock-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .dock-total {
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--success);
+      background: var(--success-soft);
+      padding: 5px 12px;
+      border-radius: 12px;
+      direction: ltr;
+    }
+
+    .dock-body {
+      max-height: 205px;
+      overflow-y: auto;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #FFFFFF;
+    }
+    .dock-card.collapsed .dock-body { display: none; }
+
+    .sel-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 8px 6px 10px;
+      font-size: 12.5px;
+      max-width: 100%;
+    }
+    .sel-chip-src {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+    .sel-chip-src.is-erp { background: var(--purple-soft); color: var(--purple); }
+    .sel-chip-src.is-jard { background: var(--primary-soft); color: var(--primary); }
+
+    .sel-chip-code {
+      font-family: ui-monospace, Menlo, monospace;
+      font-weight: 800;
+      color: var(--ink);
+      direction: ltr;
+    }
+    .sel-chip-price {
+      font-weight: 800;
+      color: var(--success);
+      direction: ltr;
+    }
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1px 3px;
+      direction: ltr;
+    }
+    .qty-btn {
+      width: 22px;
+      height: 22px;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qty-btn:hover { background: var(--surface-2); }
+    .qty-num { min-width: 16px; text-align: center; font-weight: 800; font-size: 12px; }
+    .rm-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 6px;
+    }
+    .rm-btn:hover { color: var(--danger); background: var(--danger-soft); }
+    .rm-btn svg { width: 14px; height: 14px; }
+
+    .toast {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 200;
+      display: none;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 560px) {
+      .date-pill { display: none; }
+      .wh-grid { gap: 4px; padding: 6px; }
+      .wh-lbl { font-size: 9.5px; }
+      .wh-num { font-size: 13.5px; }
+      .dock-header { padding: 10px 12px; }
+      .dock-total { font-size: 18px; padding: 4px 10px; }
+      .dock-body { max-height: 160px; padding: 8px 10px; }
+    }
+  
+    /* === iOS-STYLE DOCK & COMPARISON === */
+    .dock-card {
+      background: rgba(255, 255, 255, 0.88) !important;
+      backdrop-filter: saturate(180%) blur(22px) !important;
+      -webkit-backdrop-filter: saturate(180%) blur(22px) !important;
+      border: 1px solid rgba(255, 255, 255, 0.75) !important;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.14), 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+      border-radius: 22px !important;
+      overflow: hidden;
+    }
+
+    .dock-header {
+      background: transparent !important;
+      padding: 10px 14px !important;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06) !important;
+    }
+
+    .dock-count-circle {
+      border-radius: 50% !important;
+      background: #007AFF !important;
+      box-shadow: 0 3px 10px rgba(0, 122, 255, 0.28);
+    }
+
+    .dock-totals-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .dock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      direction: ltr;
+      white-space: nowrap;
+      letter-spacing: -0.2px;
+    }
+    .dock-pill-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      direction: rtl;
+      opacity: 0.85;
+    }
+    .dock-pill.is-jard {
+      background: rgba(0, 122, 255, 0.11);
+      color: #0066D6;
+    }
+    .dock-pill.is-erp {
+      background: rgba(175, 82, 222, 0.12);
+      color: #8944AB;
+    }
+    .dock-pill.is-diff {
+      background: rgba(255, 149, 0, 0.14);
+      color: #C96A00;
+    }
+    .dock-pill.is-diff.eq {
+      background: rgba(52, 199, 89, 0.15);
+      color: #1E8E3E;
+    }
+    .dock-pill.is-diff.erp-hi {
+      background: rgba(255, 59, 48, 0.12);
+      color: #D70015;
+    }
+    .dock-pill.is-diff.jard-hi {
+      background: rgba(52, 199, 89, 0.15);
+      color: #1E8E3E;
+    }
+
+    .ios-share-fab {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: #007AFF;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 122, 255, 0.35);
+      transition: transform 0.14s cubic-bezier(.2,.8,.2,1), background 0.15s;
+      flex-shrink: 0;
+    }
+    .ios-share-fab:hover { background: #0066D6; }
+    .ios-share-fab:active { transform: scale(0.92); }
+    .ios-share-fab svg { width: 19px; height: 19px; }
+
+    /* === iOS BOTTOM SHEET OVERLAY === */
+    .ios-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.42);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      z-index: 900;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+    .ios-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .ios-sheet {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translate(-50%, 105%);
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #F2F2F7;
+      border-radius: 26px 26px 0 0;
+      z-index: 950;
+      padding: 10px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -12px 42px rgba(0, 0, 0, 0.22);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ios-sheet.open {
+      transform: translate(-50%, 0);
+    }
+
+    .ios-grabber {
+      width: 38px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(60, 60, 67, 0.28);
+      margin: 0 auto 12px;
+    }
+
+    .ios-sheet-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+    .ios-sheet-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #1C1C1E;
+      letter-spacing: -0.2px;
+    }
+    .ios-sheet-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(118, 118, 128, 0.16);
+      color: #3C3C43;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .ios-sheet-close:active { transform: scale(0.92); }
+    .ios-sheet-close svg { width: 15px; height: 15px; }
+
+    /* Split VS Card inside iOS Sheet */
+    .vs-card {
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      position: relative;
+    }
+    .vs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      position: relative;
+    }
+    .vs-side {
+      border-radius: 14px;
+      padding: 12px 12px;
+      text-align: center;
+    }
+    .vs-side.jard {
+      background: rgba(0, 122, 255, 0.08);
+    }
+    .vs-side.erp {
+      background: rgba(175, 82, 222, 0.09);
+    }
+    .vs-lbl {
+      font-size: 11.5px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .vs-side.jard .vs-lbl { color: #0066D6; }
+    .vs-side.erp .vs-lbl { color: #8944AB; }
+
+    .vs-price {
+      font-size: 22px;
+      font-weight: 900;
+      direction: ltr;
+      color: #1C1C1E;
+      letter-spacing: -0.4px;
+    }
+    .vs-qty {
+      font-size: 11px;
+      font-weight: 700;
+      color: #8E8E93;
+      margin-top: 2px;
+    }
+
+    .vs-badge-mid {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #1C1C1E;
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      direction: ltr;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+      white-space: nowrap;
+    }
+    .vs-badge-mid.eq { background: #34C759; }
+    .vs-badge-mid.erp-hi { background: #FF3B30; }
+    .vs-badge-mid.jard-hi { background: #34C759; }
+
+    .vs-verdict {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: #F2F2F7;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #3C3C43;
+      text-align: center;
+    }
+
+    /* iOS Contact / Share Row (WhatsApp Contacts) */
+    .ios-section-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      color: #8E8E93;
+      padding: 0 10px 6px;
+    }
+
+    .ios-wa-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .ios-contact-btn {
+      background: #FFFFFF;
+      border: none;
+      border-radius: 18px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      font-family: inherit;
+      transition: transform 0.12s ease, background 0.12s;
+    }
+    .ios-contact-btn:active {
+      transform: scale(0.96);
+      background: #E5E5EA;
+    }
+
+    .ios-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: #FFFFFF;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .ios-avatar.darko {
+      background: linear-gradient(135deg, #34C759 0%, #248A3D 100%);
+      box-shadow: 0 5px 14px rgba(52, 199, 89, 0.32);
+    }
+    .ios-avatar.admin {
+      background: linear-gradient(135deg, #007AFF 0%, #5856D6 100%);
+      box-shadow: 0 5px 14px rgba(0, 122, 255, 0.32);
+    }
+    .wa-mini-badge {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: #25D366;
+      border: 2.5px solid #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wa-mini-badge svg { width: 11px; height: 11px; fill: #FFFFFF; }
+
+    .ios-contact-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: #1C1C1E;
+    }
+    .ios-contact-phone {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #8E8E93;
+      direction: ltr;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* iOS Grouped List (Settings / Share Sheet Style) */
+    .ios-group {
+      background: #FFFFFF;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .ios-row {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1C1C1E;
+      cursor: pointer;
+      position: relative;
+      text-align: right;
+    }
+    .ios-row:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 16px;
+      right: 16px;
+      height: 0.5px;
+      background: rgba(60, 60, 67, 0.14);
+    }
+    .ios-row:active { background: #E5E5EA; }
+
+    .ios-row-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .ios-row-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+    .ios-row-icon svg { width: 17px; height: 17px; }
+    .ios-row-icon.blue { background: #007AFF; }
+    .ios-row-icon.indigo { background: #5856D6; }
+    .ios-row-icon.gray { background: #8E8E93; }
+    .ios-row-icon.green { background: #34C759; }
+
+    .ios-chevron {
+      width: 16px;
+      height: 16px;
+      color: #C7C7CC;
+    }
+
+    /* Authentic iOS Toggle Switch */
+    .ios-switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 27px;
+      flex-shrink: 0;
+    }
+    .ios-switch input { opacity: 0; width: 0; height: 0; }
+    .ios-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #E9E9EA;
+      border-radius: 999px;
+      transition: background 0.22s;
+    }
+    .ios-slider::before {
+      content: '';
+      position: absolute;
+      width: 23px;
+      height: 23px;
+      left: 2px;
+      bottom: 2px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.18);
+      transition: transform 0.22s cubic-bezier(.2,.8,.2,1);
+    }
+    .ios-switch input:checked + .ios-slider { background: #34C759; }
+    .ios-switch input:checked + .ios-slider::before { transform: translateX(19px); }
+
+    @media (max-width: 560px) {
+      .dock-header { flex-wrap: wrap; gap: 8px; }
+      .dock-right { width: 100%; justify-content: space-between; }
+      .dock-pill { font-size: 11.5px; padding: 3px 8px; }
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="top-bar">
+        <div class="brand">
+          <div class="brand-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </div>
+          <span class="brand-title">جەرد & ERP2</span>
+        </div>
+
+        <div class="top-actions">
+          <span class="date-pill" title="دوایین نوێکردنەوەی داتا">
+            <span class="status-dot" id="statusDot"></span>
+            <span>2026-12-19</span>
+          </span>
+          <!-- In-Stock Only Filter (for Jard) -->
+          <button class="icon-btn" id="inStockBtn" title="تەنها ئایتمە عەدەددارەکانی جەرد">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/><polyline points="9 12 11 14 15 10"/></svg>
+          </button>
+          <!-- Sort A-Z / Z-A -->
+          <button class="icon-btn active" id="sortBtn" title="ڕیزکردن A → Z">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l4-4 4 4"/><path d="M7 4v16"/><path d="M15 4h5l-5 6h5"/><path d="M15 20v-5a2 2 0 0 1 4 0v5"/><path d="M15 18h4"/></svg>
+          </button>
+          <!-- Hide $0 -->
+          <button class="icon-btn" id="hideZeroBtn" title="شاردنەوەی نرخە سفرەکان ($0)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="5" y1="5" x2="19" y2="19"/><path d="M12 8v8"/></svg>
+          </button>
+          <!-- Exact Code Match -->
+          <button class="icon-btn" id="exactBtn" title="گەڕانی وردی کۆد">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+          </button>
+          <!-- Install PWA -->
+          <button class="icon-btn" id="installBtn" style="display:none;" title="دابەزاندن وەک ئەپ">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <div class="search-field">
+          <span class="search-prefix-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input type="search" id="searchInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                 placeholder="کۆدی مۆدێل، سێت یان ناو بنووسە... (B433)" />
+          <button id="clearBtn" title="سڕینەوە">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <button class="search-go" id="searchBtn" title="گەڕان">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </div>
+
+      <div class="jump-bar">
+        <div class="jump-pills">
+          <a href="#jardSection" class="jump-pill jard-pill">
+            <span>📦 جەرد</span>
+            <span class="pill-num" id="jardJumpNum">...</span>
+          </a>
+          <a href="#erpSection" class="jump-pill erp-pill">
+            <span>✨ ERP2</span>
+            <span class="pill-num" id="erpJumpNum">...</span>
+          </a>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span class="mini-pill green" id="stockFilterPill" style="display:none;">تەنها عەدەددار</span>
+          <span class="mini-pill" id="sortBadge">A → Z</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Initial Landing Box -->
+    <div id="welcomeBox" class="empty-box" style="margin-top:16px;">
+      <div class="empty-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </div>
+      <div style="font-size:15.5px; font-weight:900; color:var(--ink); margin-bottom:5px;" id="welcomeTitle">...</div>
+      <div style="font-size:13px;">بە یەک گەڕان لە سەرەوە <b>جەرد بە وردی</b> و لە خوارەوە <b>ERP2 بە شێوەی پینترێست</b> دەبینیت</div>
+    </div>
+
+    <!-- Unified Results Area -->
+    <div id="resultsWrap" style="display:none;">
+
+      <!-- TOP SECTION: DETAILED JARD -->
+      <section id="jardSection" class="sec-head jard-head">
+        <div class="sec-title-wrap">
+          <span class="sec-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </span>
+          <div>
+            <div class="sec-title">سیستەمی جەرد (وردەکاری کۆگاکان)</div>
+            <div class="sec-sub">عەدەدی هوانە، ئاشڵی، شۆوڕووم، Waiting و بەراوردی نرخ</div>
+          </div>
+        </div>
+        <span class="sec-count" id="jardCountBadge">0</span>
+      </section>
+
+      <div class="jard-grid" id="jardGrid"></div>
+      <div class="load-more-wrap">
+        <button class="load-more-btn" id="loadMoreJardBtn"></button>
+      </div>
+
+      <!-- BOTTOM SECTION: PINTEREST-STYLE ERP2 -->
+      <section id="erpSection" class="sec-head erp-head">
+        <div class="sec-title-wrap">
+          <span class="sec-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          </span>
+          <div>
+            <div class="sec-title">سیستەمی ERP2</div>
+            <div class="sec-sub">هەموو پارچە و مۆدێلەکان بە شێوەی پینترێست</div>
+          </div>
+        </div>
+        <span class="sec-count" id="erpCountBadge">0</span>
+      </section>
+
+      <!-- Auto Set Breakdown Card -->
+      <section id="setBox">
+        <div class="set-top">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="set-code-chip" id="setCodeTitle"></span>
+            <span style="font-size:12px; color:var(--muted); font-weight:600;" id="setSubtitle"></span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="set-total-num" id="setTotalVal">$0</span>
+            <button class="mini-btn add-btn" id="copySetBtn" title="کۆپی نرخی سێت">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="set-parts" id="setPartsList"></div>
+      </section>
+
+      <div class="pin-masonry" id="erpMasonry"></div>
+      <div class="load-more-wrap">
+        <button class="load-more-btn" id="loadMoreErpBtn"></button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Live Tashkila Bottom Dock (iOS Glass Style) -->
+  <div id="tashkilaDock">
+    <div class="dock-card" id="dockCard">
+      <div class="dock-header">
+        <div class="dock-left">
+          <div class="dock-count-circle" id="dockCount">0</div>
+          <div class="dock-summary">
+            <div class="dock-tashkila-code" id="tashkilaCodeText"></div>
+            <div class="dock-sub" id="tashkilaSubText"></div>
+          </div>
+        </div>
+        <div class="dock-right">
+          <div class="dock-totals-wrap">
+            <span class="dock-pill is-jard" id="dockJardPill" style="display:none;">
+              <span class="dock-pill-lbl">جەرد</span>
+              <span id="dockJardTotal">$0</span>
+            </span>
+            <span class="dock-pill is-erp" id="dockErpPill" style="display:none;">
+              <span class="dock-pill-lbl">ERP2</span>
+              <span id="dockErpTotal">$0</span>
+            </span>
+            <span class="dock-pill is-diff" id="dockDiffPill" style="display:none;">
+              <span id="dockDiffVal">$0</span>
+            </span>
+          </div>
+
+          <!-- iOS Share Icon Button -->
+          <button class="ios-share-fab" id="openShareSheetBtn" title="شەیر و بەراورد">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/>
+              <polyline points="16 6 12 2 8 6"/>
+              <line x1="12" y1="2" x2="12" y2="15"/>
+            </svg>
+          </button>
+
+          <button class="icon-btn" id="toggleDockBtn" title="پیشاندان / شاردنەوە">
+            <svg id="chevronIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <button class="icon-btn" id="clearDockBtn" title="سڕینەوەی هەمووی" style="color:var(--danger);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="dock-body" id="dockBody"></div>
+    </div>
+  </div>
+
+  <!-- iOS Share & Comparison Bottom Sheet -->
+  <div class="ios-backdrop" id="iosBackdrop"></div>
+  <div class="ios-sheet" id="iosSheet" role="dialog" aria-modal="true">
+    <div class="ios-grabber"></div>
+    <div class="ios-sheet-top">
+      <div class="ios-sheet-title">بەراورد و شەیرکردن</div>
+      <button class="ios-sheet-close" id="closeShareSheetBtn" title="داخستن">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- Split VS Comparison Card -->
+    <div class="vs-card">
+      <div class="vs-grid">
+        <div class="vs-side jard">
+          <div class="vs-lbl">کۆی جەرد</div>
+          <div class="vs-price" id="sheetJardTotal">$0</div>
+          <div class="vs-qty" id="sheetJardQty">0 پارچە</div>
+        </div>
+        <div class="vs-side erp">
+          <div class="vs-lbl">کۆی ERP2</div>
+          <div class="vs-price" id="sheetErpTotal">$0</div>
+          <div class="vs-qty" id="sheetErpQty">0 پارچە</div>
+        </div>
+        <div class="vs-badge-mid" id="sheetDiffBadge">VS</div>
+      </div>
+      <div class="vs-verdict" id="sheetVerdict"></div>
+    </div>
+
+    <!-- WhatsApp Recipients -->
+    <div class="ios-section-lbl">شەیرکردن بۆ وەتسئەپ</div>
+    <div class="ios-wa-row">
+      <button class="ios-contact-btn" id="sendDarkoBtn">
+        <div class="ios-avatar darko">
+          <span>د</span>
+          <span class="wa-mini-badge">
+            <svg viewBox="0 0 32 32"><path d="M16.01 3C8.83 3 3 8.83 3 16c0 2.3.6 4.54 1.74 6.52L3 29l6.65-1.74A12.94 12.94 0 0 0 16.01 29C23.18 29 29 23.17 29 16S23.18 3 16.01 3zm7.58 18.35c-.32.9-1.86 1.72-2.57 1.83-.66.1-1.5.14-2.42-.15-.56-.18-1.27-.42-2.18-.82-3.84-1.66-6.34-5.53-6.53-5.79-.19-.26-1.56-2.08-1.56-3.97 0-1.89.99-2.82 1.34-3.2.35-.38.77-.48 1.02-.48h.74c.24 0 .56-.09.88.67.32.77 1.1 2.68 1.2 2.88.1.19.16.42.03.67-.13.26-.19.42-.38.64-.19.22-.4.5-.58.67-.19.19-.39.4-.17.78.22.38 1 1.65 2.15 2.67 1.48 1.32 2.72 1.73 3.1 1.92.38.19.61.16.83-.1.22-.26.96-1.12 1.22-1.5.26-.38.51-.32.86-.19.35.13 2.24 1.06 2.62 1.25.38.19.64.29.74.45.1.16.1.93-.22 1.83z"/></svg>
+          </span>
+        </div>
+        <div class="ios-contact-name">کاک دارکۆ</div>
+        <div class="ios-contact-phone">0770 970 9346</div>
+      </button>
+
+      <button class="ios-contact-btn" id="sendAdminBtn">
+        <div class="ios-avatar admin">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:23px;height:23px;"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>
+          <span class="wa-mini-badge">
+            <svg viewBox="0 0 32 32"><path d="M16.01 3C8.83 3 3 8.83 3 16c0 2.3.6 4.54 1.74 6.52L3 29l6.65-1.74A12.94 12.94 0 0 0 16.01 29C23.18 29 29 23.17 29 16S23.18 3 16.01 3zm7.58 18.35c-.32.9-1.86 1.72-2.57 1.83-.66.1-1.5.14-2.42-.15-.56-.18-1.27-.42-2.18-.82-3.84-1.66-6.34-5.53-6.53-5.79-.19-.26-1.56-2.08-1.56-3.97 0-1.89.99-2.82 1.34-3.2.35-.38.77-.48 1.02-.48h.74c.24 0 .56-.09.88.67.32.77 1.1 2.68 1.2 2.88.1.19.16.42.03.67-.13.26-.19.42-.38.64-.19.22-.4.5-.58.67-.19.19-.39.4-.17.78.22.38 1 1.65 2.15 2.67 1.48 1.32 2.72 1.73 3.1 1.92.38.19.61.16.83-.1.22-.26.96-1.12 1.22-1.5.26-.38.51-.32.86-.19.35.13 2.24 1.06 2.62 1.25.38.19.64.29.74.45.1.16.1.93-.22 1.83z"/></svg>
+          </span>
+        </div>
+        <div class="ios-contact-name">ئیدارە</div>
+        <div class="ios-contact-phone">0770 937 4444</div>
+      </button>
+    </div>
+
+    <!-- iOS Grouped Actions -->
+    <div class="ios-group">
+      <div class="ios-row" style="cursor:default;">
+        <div class="ios-row-left">
+          <span class="ios-row-icon green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </span>
+          <span style="font-size:13.5px;">لەگەڵ نامەی وەتسئەپ وێنەش خەزن بێت</span>
+        </div>
+        <label class="ios-switch">
+          <input type="checkbox" id="autoSaveImgChk" checked />
+          <span class="ios-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="ios-group">
+      <button class="ios-row" id="saveImgBtn">
+        <div class="ios-row-left">
+          <span class="ios-row-icon blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </span>
+          <span>خەزنکردن بە وێنە (PNG)</span>
+        </div>
+        <svg class="ios-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+
+      <button class="ios-row" id="nativeShareBtn" style="display:none;">
+        <div class="ios-row-left">
+          <span class="ios-row-icon indigo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          </span>
+          <span>شەیرکردنی ڕاستەوخۆ (وێنە + نووسین)</span>
+        </div>
+        <svg class="ios-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+
+      <button class="ios-row" id="copyTashkilaBtn">
+        <div class="ios-row-left">
+          <span class="ios-row-icon gray">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </span>
+          <span>کۆپیکردنی نووسینی بەراوردەکە</span>
+        </div>
+        <svg class="ios-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  
+
+  <script>
+    let JARD_DATA = [];
+    let ERP_DATA = [];
+    let SKU_MAP = new Map();
+    let SKU_NH_MAP = new Map();
+    let MODEL_MAP = new Map();
+
+    let jardFiltered = [];
+    let erpFiltered = [];
+    let jardShown = 0;
+    let erpShown = 0;
+    const JARD_PAGE = 20;
+    const ERP_PAGE = 40;
+
+    let sortAsc = true;
+    let hideZero = false;
+    let exactMode = false;
+    let inStockOnly = false;
+    let selectedMap = new Map();
+    let deferredPrompt = null;
+
+    const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
+
+    const searchInput = document.getElementById('searchInput');
+    const clearBtn = document.getElementById('clearBtn');
+    const searchBtn = document.getElementById('searchBtn');
+    const welcomeBox = document.getElementById('welcomeBox');
+    const resultsWrap = document.getElementById('resultsWrap');
+    const jardGrid = document.getElementById('jardGrid');
+    const erpMasonry = document.getElementById('erpMasonry');
+    const loadMoreJardBtn = document.getElementById('loadMoreJardBtn');
+    const loadMoreErpBtn = document.getElementById('loadMoreErpBtn');
+    const jardCountBadge = document.getElementById('jardCountBadge');
+    const erpCountBadge = document.getElementById('erpCountBadge');
+    const jardJumpNum = document.getElementById('jardJumpNum');
+    const erpJumpNum = document.getElementById('erpJumpNum');
+    const sortBtn = document.getElementById('sortBtn');
+    const sortBadge = document.getElementById('sortBadge');
+    const hideZeroBtn = document.getElementById('hideZeroBtn');
+    const exactBtn = document.getElementById('exactBtn');
+    const inStockBtn = document.getElementById('inStockBtn');
+    const stockFilterPill = document.getElementById('stockFilterPill');
+    const setBox = document.getElementById('setBox');
+    const statusDot = document.getElementById('statusDot');
+    const toastEl = document.getElementById('toast');
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.style.display = 'block';
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => toastEl.style.display = 'none', 1650);
+    }
+
+    function norm(s) { return String(s || '').trim().replace(/\s+/g, ' ').toUpperCase(); }
+    function normNH(s) { return String(s || '').trim().replace(/[\s\-]+/g, '').toUpperCase(); }
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+    function extractSku(nameEn) {
+      const parts = String(nameEn || '').trim().split(/\s+-\s*|\s+-(?=[A-Za-z])/);
+      if (parts.length >= 2) return parts[1].trim().replace(/-+$/, '').trim();
+      return '';
+    }
+    function hashTone(str) {
+      let h = 0;
+      for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;
+      return h % 6;
+    }
+
+    function initData(jardRows, erpRows) {
+      ERP_DATA = erpRows.map((r) => {
+        const model = r[0] || '';
+        const name = r[1] || '';
+        const price = Number(r[2]) || 0;
+        const sku = extractSku(name);
+        const code = sku || model || name;
+        const item = {
+          src: 'erp', model, name, price, sku, code,
+          tone: hashTone(model || code),
+          searchBlob: (model + ' ' + name + ' ' + sku).toUpperCase(),
+          searchNH: normNH(model + ' ' + sku)
+        };
+        if (sku) {
+          const k1 = norm(sku), k2 = normNH(sku);
+          if (!SKU_MAP.has(k1) || (SKU_MAP.get(k1).price === 0 && price > 0)) SKU_MAP.set(k1, item);
+          if (!SKU_NH_MAP.has(k2) || (SKU_NH_MAP.get(k2).price === 0 && price > 0)) SKU_NH_MAP.set(k2, item);
+        }
+        if (model) {
+          const km = norm(model);
+          if (!MODEL_MAP.has(km)) MODEL_MAP.set(km, []);
+          MODEL_MAP.get(km).push(item);
+        }
+        return item;
+      });
+      ERP_DATA.sort((a, b) => collator.compare(a.code, b.code) || collator.compare(a.name, b.name));
+      ERP_DATA.forEach((it, idx) => { it.uid = 'e_' + idx; });
+
+      JARD_DATA = jardRows.map((r) => {
+        const model = r[0] || '';
+        const name = r[1] || '';
+        const cat = r[2] || '';
+        const price = Number(r[3]) || 0;
+        const qty = Number(r[4]) || 0;
+        const hw = Number(r[5]) || 0;
+        const ash = Number(r[6]) || 0;
+        const sr = Number(r[7]) || 0;
+        const wt = Number(r[8]) || 0;
+        const erpPrice = (r[9] === null || r[9] === undefined) ? null : Number(r[9]);
+        const code = model || name;
+        return {
+          src: 'jard', model, name, cat, price, qty, hw, ash, sr, wt, erpPrice, code,
+          searchBlob: (model + ' ' + name + ' ' + cat).toUpperCase(),
+          searchNH: normNH(model)
+        };
+      });
+      JARD_DATA.sort((a, b) => collator.compare(a.code, b.code) || collator.compare(a.name, b.name));
+      JARD_DATA.forEach((it, idx) => { it.uid = 'j_' + idx; });
+
+      jardJumpNum.textContent = JARD_DATA.length.toLocaleString();
+      erpJumpNum.textContent = ERP_DATA.length.toLocaleString();
+      document.getElementById('welcomeTitle').textContent =
+        `${JARD_DATA.length.toLocaleString()} ئایتمی جەرد  •  ${ERP_DATA.length.toLocaleString()} مۆدێلی ERP2`;
+    }
+
+    function lookupPiece(code) {
+      const k1 = norm(code), k2 = normNH(code);
+      if (SKU_MAP.has(k1)) return SKU_MAP.get(k1);
+      if (SKU_NH_MAP.has(k2)) return SKU_NH_MAP.get(k2);
+      if (MODEL_MAP.has(k1) && MODEL_MAP.get(k1).length === 1) return MODEL_MAP.get(k1)[0];
+      return null;
+    }
+
+    function checkSetQuery(rawQ) {
+      const q = rawQ.trim();
+      setBox.style.display = 'none';
+      if (!q || q.includes(' ')) return;
+      if (SKU_MAP.has(norm(q)) || SKU_NH_MAP.has(normNH(q))) return;
+
+      let comps = null;
+      if (q.includes('+') && q.includes('-')) {
+        const idx = q.indexOf('-');
+        const base = q.slice(0, idx).trim();
+        const rest = q.slice(idx + 1).split(/[\+\-]/).map(x => x.trim()).filter(Boolean);
+        if (rest.length >= 2) comps = rest.map(p => `${base}-${p}`);
+      } else if ((q.match(/-/g) || []).length >= 2) {
+        const tokens = q.split('-').map(x => x.trim()).filter(Boolean);
+        const base = tokens[0];
+        const sufs = tokens.slice(1);
+        const candidate = sufs.map(s => `${base}-${s}`);
+        if (candidate.some(c => lookupPiece(c))) comps = candidate;
+      }
+      if (!comps) return;
+
+      let total = 0, foundCnt = 0, zeroCnt = 0, missCnt = 0;
+      const listEl = document.getElementById('setPartsList');
+      listEl.innerHTML = '';
+
+      comps.forEach(c => {
+        const hit = lookupPiece(c);
+        const row = document.createElement('div');
+        if (hit) {
+          foundCnt++;
+          total += hit.price;
+          if (hit.price === 0) zeroCnt++;
+          row.className = 'part-line' + (hit.price === 0 ? ' warn' : '');
+          row.innerHTML = `
+            <span class="sku-pill" style="color:var(--purple); background:var(--purple-soft);">${escapeHtml(c)}</span>
+            <span style="flex:1; color:var(--muted); direction:ltr; text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(hit.name)}</span>
+            <span style="font-weight:800; direction:ltr; color:${hit.price === 0 ? 'var(--warn)' : 'var(--success)'};">$${hit.price.toLocaleString()}</span>
+          `;
+        } else {
+          missCnt++;
+          row.className = 'part-line miss';
+          row.innerHTML = `
+            <span class="sku-pill" style="background:var(--danger-soft); color:var(--danger);">${escapeHtml(c)}</span>
+            <span style="flex:1; color:var(--danger); font-size:12px;">لە ERP2 نەدۆزرایەوە</span>
+            <span style="font-weight:800; color:var(--danger);">—</span>
+          `;
+        }
+        listEl.appendChild(row);
+      });
+
+      document.getElementById('setCodeTitle').textContent = q.toUpperCase();
+      document.getElementById('setTotalVal').textContent = '$' + total.toLocaleString();
+      let sub = `${foundCnt}/${comps.length}`;
+      if (zeroCnt > 0) sub += ` • $0 (${zeroCnt})`;
+      if (missCnt > 0) sub += ` • ❌ (${missCnt})`;
+      document.getElementById('setSubtitle').textContent = sub;
+      document.getElementById('copySetBtn').onclick = () => {
+        const txt = `${q.toUpperCase()} = $${total.toLocaleString()}`;
+        navigator.clipboard?.writeText(txt);
+        showToast('کۆپی کرا: $' + total.toLocaleString());
+      };
+      setBox.style.display = 'block';
+    }
+
+    function filterList(pool, raw, isJard) {
+      const qUp = raw.toUpperCase();
+      const qNH = normNH(raw);
+      const terms = qUp.split(/\s+/).filter(Boolean);
+      const out = [];
+
+      for (let i = 0; i < pool.length; i++) {
+        const it = pool[i];
+        if (hideZero && it.price === 0) continue;
+        if (isJard && inStockOnly && it.qty <= 0) continue;
+
+        if (exactMode) {
+          if (norm(it.code) === qUp || norm(it.model) === qUp || it.searchNH === qNH) {
+            out.push(it);
+          }
+        } else {
+          let ok = true;
+          for (let t = 0; t < terms.length; t++) {
+            const term = terms[t];
+            if (!it.searchBlob.includes(term) && !it.searchNH.includes(normNH(term))) {
+              ok = false;
+              break;
+            }
+          }
+          if (ok) out.push(it);
+        }
+      }
+
+      out.sort((a, b) => {
+        const cmp = collator.compare(a.code, b.code) || collator.compare(a.name, b.name);
+        return sortAsc ? cmp : -cmp;
+      });
+      return out;
+    }
+
+    function runSearch() {
+      const raw = searchInput.value.trim();
+      clearBtn.style.display = raw ? 'flex' : 'none';
+
+      if (!raw) {
+        welcomeBox.style.display = 'block';
+        resultsWrap.style.display = 'none';
+        setBox.style.display = 'none';
+        jardJumpNum.textContent = JARD_DATA.length.toLocaleString();
+        erpJumpNum.textContent = ERP_DATA.length.toLocaleString();
+        return;
+      }
+
+      welcomeBox.style.display = 'none';
+      resultsWrap.style.display = 'block';
+
+      checkSetQuery(raw);
+
+      jardFiltered = filterList(JARD_DATA, raw, true);
+      erpFiltered = filterList(ERP_DATA, raw, false);
+
+      jardCountBadge.textContent = jardFiltered.length.toLocaleString();
+      erpCountBadge.textContent = erpFiltered.length.toLocaleString();
+      jardJumpNum.textContent = jardFiltered.length.toLocaleString();
+      erpJumpNum.textContent = erpFiltered.length.toLocaleString();
+
+      // Render Jard (Top - Detailed)
+      jardGrid.innerHTML = '';
+      jardShown = 0;
+      if (jardFiltered.length === 0) {
+        jardGrid.innerHTML = `<div class="empty-box" style="grid-column:1/-1;">هیچ ئەنجامێک لە <b>جەرد</b> نەدۆزرایەوە بۆ "<span dir="ltr">${escapeHtml(raw)}</span>"</div>`;
+        loadMoreJardBtn.style.display = 'none';
+      } else {
+        renderMoreJard();
+      }
+
+      // Render ERP2 (Bottom - Pinterest Masonry)
+      erpMasonry.innerHTML = '';
+      erpShown = 0;
+      if (erpFiltered.length === 0) {
+        erpMasonry.innerHTML = `<div class="empty-box" style="column-span:all;">هیچ ئەنجامێک لە <b>ERP2</b> نەدۆزرایەوە بۆ "<span dir="ltr">${escapeHtml(raw)}</span>"</div>`;
+        loadMoreErpBtn.style.display = 'none';
+      } else {
+        renderMoreErp();
+      }
+    }
+
+    function renderMoreJard() {
+      const end = Math.min(jardShown + JARD_PAGE, jardFiltered.length);
+      const frag = document.createDocumentFragment();
+
+      for (let i = jardShown; i < end; i++) {
+        const it = jardFiltered[i];
+        const sel = selectedMap.get(it.uid);
+        const card = document.createElement('div');
+        card.className = 'jard-card' + (sel ? ' selected' : '');
+        card.id = 'card-' + it.uid;
+        card.onclick = () => addItem(it.uid);
+
+        const priceCls = it.price === 0 ? 'price-val zero' : 'price-val';
+        let erpCompareHtml = '';
+        if (it.erpPrice === null) {
+          erpCompareHtml = `<span class="erp-compare-tag na">ERP2: —</span>`;
+        } else if (it.erpPrice === it.price) {
+          erpCompareHtml = `<span class="erp-compare-tag ok">✓ ERP2</span>`;
+        } else {
+          erpCompareHtml = `<span class="erp-compare-tag diff">ERP2: $${it.erpPrice.toLocaleString()}</span>`;
+        }
+
+        const totalCls = it.qty > 0 ? 'wh-box is-total-in' : 'wh-box is-total-out';
+        const hwCls = it.hw > 0 ? 'wh-box is-active' : 'wh-box is-zero';
+        const ashCls = it.ash > 0 ? 'wh-box is-active' : 'wh-box is-zero';
+        const srCls = it.sr > 0 ? 'wh-box is-active' : 'wh-box is-zero';
+        const wtCls = it.wt > 0 ? 'wh-box is-wait' : 'wh-box is-zero';
+
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <div class="sku-group">
+                <span class="sku-pill">${escapeHtml(it.code)}</span>
+                ${it.cat ? `<span class="cat-tag">${escapeHtml(it.cat)}</span>` : ''}
+              </div>
+              <div class="price-col">
+                <span class="${priceCls}">$${it.price.toLocaleString()}</span>
+                ${erpCompareHtml}
+              </div>
+            </div>
+            <div class="card-name" style="margin-top:8px;">${escapeHtml(it.name)}</div>
+          </div>
+
+          <div class="wh-grid">
+            <div class="${totalCls}">
+              <div class="wh-lbl">کۆی گشتی</div>
+              <div class="wh-num">${it.qty}</div>
+            </div>
+            <div class="${hwCls}">
+              <div class="wh-lbl">هوانە</div>
+              <div class="wh-num">${it.hw}</div>
+            </div>
+            <div class="${ashCls}">
+              <div class="wh-lbl">ئاشڵی</div>
+              <div class="wh-num">${it.ash}</div>
+            </div>
+            <div class="${srCls}">
+              <div class="wh-lbl">شۆوڕووم</div>
+              <div class="wh-num">${it.sr}</div>
+            </div>
+            <div class="${wtCls}">
+              <div class="wh-lbl">Waiting</div>
+              <div class="wh-num">${it.wt}</div>
+            </div>
+          </div>
+
+          <div class="card-foot">
+            <span class="card-qty-badge" id="qbadge-${it.uid}">${sel ? '×' + sel.qty : ''}</span>
+            <div class="card-btns">
+              <button class="mini-btn" title="کۆپی" onclick="event.stopPropagation(); copyItem('${it.uid}')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+              <button class="mini-btn add-btn" title="زیادکردن بۆ تەشکیلە" onclick="event.stopPropagation(); addItem('${it.uid}')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
+          </div>
+        `;
+        frag.appendChild(card);
+      }
+
+      jardGrid.appendChild(frag);
+      jardShown = end;
+      loadMoreJardBtn.style.display = jardShown < jardFiltered.length ? 'inline-block' : 'none';
+      loadMoreJardBtn.textContent = `+ ${(jardFiltered.length - jardShown).toLocaleString()} زیاتر لە جەرد`;
+    }
+
+    function renderMoreErp() {
+      const end = Math.min(erpShown + ERP_PAGE, erpFiltered.length);
+      const frag = document.createDocumentFragment();
+
+      for (let i = erpShown; i < end; i++) {
+        const it = erpFiltered[i];
+        const sel = selectedMap.get(it.uid);
+        const card = document.createElement('div');
+        card.className = 'pin-card' + (sel ? ' selected' : '');
+        card.id = 'card-' + it.uid;
+        card.onclick = () => addItem(it.uid);
+
+        const priceCls = it.price === 0 ? 'pin-price zero' : 'pin-price';
+
+        card.innerHTML = `
+          <div class="pin-banner tone-${it.tone}">
+            <span class="pin-sku">${escapeHtml(it.code)}</span>
+            <span class="${priceCls}">$${it.price.toLocaleString()}</span>
+          </div>
+          <div class="pin-body">
+            <div class="pin-name">${escapeHtml(it.name)}</div>
+            <div class="card-foot">
+              <span class="card-qty-badge" id="qbadge-${it.uid}">${sel ? '×' + sel.qty : ''}</span>
+              <div class="card-btns">
+                <button class="mini-btn" title="کۆپی" onclick="event.stopPropagation(); copyItem('${it.uid}')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+                <button class="mini-btn add-btn" title="زیادکردن بۆ تەشکیلە" onclick="event.stopPropagation(); addItem('${it.uid}')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        frag.appendChild(card);
+      }
+
+      erpMasonry.appendChild(frag);
+      erpShown = end;
+      loadMoreErpBtn.style.display = erpShown < erpFiltered.length ? 'inline-block' : 'none';
+      loadMoreErpBtn.textContent = `+ ${(erpFiltered.length - erpShown).toLocaleString()} زیاتر لە ERP2`;
+    }
+
+    function getItemByUid(uid) {
+      const idx = Number(uid.slice(2));
+      return uid.startsWith('j_') ? JARD_DATA[idx] : ERP_DATA[idx];
+    }
+
+    // =========================================================================
+    // LIVE TASHKILA (COMPOSITION) ENGINE
+    // =========================================================================
+    function buildSmartTashkilaCode(entries) {
+      const groups = new Map();
+      const standalone = [];
+
+      entries.forEach(({ item, qty }) => {
+        const code = item.code.trim();
+        const dashIdx = code.indexOf('-');
+        if (dashIdx > 0 && dashIdx < code.length - 1 && (code.match(/-/g) || []).length === 1) {
+          const prefix = code.slice(0, dashIdx);
+          const suffix = code.slice(dashIdx + 1);
+          if (!groups.has(prefix)) groups.set(prefix, []);
+          for (let q = 0; q < qty; q++) groups.get(prefix).push(suffix);
+        } else {
+          standalone.push(qty > 1 ? `${code} (×${qty})` : code);
+        }
+      });
+
+      const parts = [];
+      groups.forEach((sufs, prefix) => {
+        if (sufs.length > 1) {
+          sufs.sort((a, b) => collator.compare(a, b));
+          parts.push(`${prefix}-${sufs.join('-')}`);
+        } else {
+          parts.push(`${prefix}-${sufs[0]}`);
+        }
+      });
+      parts.push(...standalone);
+      return parts.join(' + ');
+    }
+
+    window.addItem = function(uid) {
+      const it = getItemByUid(uid);
+      if (!it) return;
+      if (selectedMap.has(uid)) {
+        selectedMap.get(uid).qty += 1;
+      } else {
+        selectedMap.set(uid, { item: it, qty: 1 });
+      }
+      syncCardHighlight(uid);
+      renderDock();
+      showToast(`+ ${it.code} ($${it.price.toLocaleString()})`);
+    };
+
+    window.changeQty = function(uid, delta) {
+      if (!selectedMap.has(uid)) return;
+      const entry = selectedMap.get(uid);
+      entry.qty += delta;
+      if (entry.qty <= 0) selectedMap.delete(uid);
+      syncCardHighlight(uid);
+      renderDock();
+    };
+
+    window.removeItem = function(uid) {
+      selectedMap.delete(uid);
+      syncCardHighlight(uid);
+      renderDock();
+    };
+
+    function syncCardHighlight(uid) {
+      const card = document.getElementById('card-' + uid);
+      const badge = document.getElementById('qbadge-' + uid);
+      if (!card) return;
+      const sel = selectedMap.get(uid);
+      if (sel) {
+        card.classList.add('selected');
+        if (badge) badge.textContent = '×' + sel.qty;
+      } else {
+        card.classList.remove('selected');
+        if (badge) badge.textContent = '';
+      }
+    }
+
+    const WA_PHONES = {
+      darko: '9647709709346',
+      admin: '9647709374444'
+    };
+
+    function fmtUsd(n) {
+      const abs = Math.abs(n);
+      const s = abs.toLocaleString('en-US', {
+        minimumFractionDigits: Number.isInteger(abs) ? 0 : 2,
+        maximumFractionDigits: 2
+      });
+      return (n < 0 ? '-$' : '$') + s;
+    }
+
+    function computeDockStats() {
+      const entries = Array.from(selectedMap.values());
+      const jardEntries = entries.filter(e => e.item.src === 'jard');
+      const erpEntries = entries.filter(e => e.item.src === 'erp');
+
+      let totalQty = 0, jardQty = 0, erpQty = 0, jardTotal = 0, erpTotal = 0, zeroWarn = 0;
+
+      jardEntries.forEach(({ item, qty }) => {
+        totalQty += qty;
+        jardQty += qty;
+        jardTotal += item.price * qty;
+        if (item.price === 0) zeroWarn += qty;
+      });
+
+      erpEntries.forEach(({ item, qty }) => {
+        totalQty += qty;
+        erpQty += qty;
+        erpTotal += item.price * qty;
+        if (item.price === 0) zeroWarn += qty;
+      });
+
+      const hasJard = jardEntries.length > 0;
+      const hasErp = erpEntries.length > 0;
+      const hasBoth = hasJard && hasErp;
+      const diff = erpTotal - jardTotal;
+
+      let verdict = '';
+      if (hasBoth) {
+        if (Math.abs(diff) < 0.001) {
+          verdict = 'کۆی جەرد و کۆی ERP2 بە تەواوی یەکسانن ($0)';
+        } else if (diff > 0) {
+          verdict = `نرخی ERP2 بە +${fmtUsd(diff)} زیاترە لە نرخی جەرد`;
+        } else {
+          verdict = `نرخی جەرد بە +${fmtUsd(Math.abs(diff))} زیاترە لە نرخی ERP2`;
+        }
+      } else if (hasJard) {
+        verdict = `تەنها بەشی جەرد دەستنیشانکراوە (${fmtUsd(jardTotal)})`;
+      } else if (hasErp) {
+        verdict = `تەنها بەشی ERP2 دەستنیشانکراوە (${fmtUsd(erpTotal)})`;
+      }
+
+      return {
+        entries, jardEntries, erpEntries,
+        totalQty, jardQty, erpQty, jardTotal, erpTotal, zeroWarn,
+        hasJard, hasErp, hasBoth, diff, verdict
+      };
+    }
+
+    function syncShareSheetContent() {
+      const st = computeDockStats();
+      document.getElementById('sheetJardTotal').textContent = st.hasJard ? fmtUsd(st.jardTotal) : '—';
+      document.getElementById('sheetJardQty').textContent = `${st.jardQty} پارچە`;
+      document.getElementById('sheetErpTotal').textContent = st.hasErp ? fmtUsd(st.erpTotal) : '—';
+      document.getElementById('sheetErpQty').textContent = `${st.erpQty} پارچە`;
+
+      const badge = document.getElementById('sheetDiffBadge');
+      badge.classList.remove('eq', 'erp-hi', 'jard-hi');
+      if (st.hasBoth) {
+        if (Math.abs(st.diff) < 0.001) {
+          badge.textContent = 'یەکسان';
+          badge.classList.add('eq');
+        } else if (st.diff > 0) {
+          badge.textContent = '+' + fmtUsd(st.diff);
+          badge.classList.add('erp-hi');
+        } else {
+          badge.textContent = fmtUsd(st.diff);
+          badge.classList.add('jard-hi');
+        }
+      } else {
+        badge.textContent = 'VS';
+      }
+
+      document.getElementById('sheetVerdict').textContent = st.verdict;
+    }
+
+    function openShareSheet() {
+      if (selectedMap.size === 0) return;
+      syncShareSheetContent();
+      document.getElementById('iosBackdrop').classList.add('open');
+      document.getElementById('iosSheet').classList.add('open');
+    }
+
+    function closeShareSheet() {
+      document.getElementById('iosBackdrop').classList.remove('open');
+      document.getElementById('iosSheet').classList.remove('open');
+    }
+
+    function renderDock() {
+      const dock = document.getElementById('tashkilaDock');
+      if (selectedMap.size === 0) {
+        dock.style.display = 'none';
+        closeShareSheet();
+        return;
+      }
+      dock.style.display = 'block';
+
+      const st = computeDockStats();
+      const combinedCode = buildSmartTashkilaCode(st.entries);
+
+      document.getElementById('dockCount').textContent = st.totalQty;
+      document.getElementById('tashkilaCodeText').textContent = combinedCode;
+      document.getElementById('tashkilaSubText').textContent =
+        `${st.entries.length} جۆر • ${st.totalQty} پارچە` +
+        (st.zeroWarn > 0 ? ` • ⚠️ ${st.zeroWarn} بێ نرخ` : '');
+
+      const jardPill = document.getElementById('dockJardPill');
+      const erpPill = document.getElementById('dockErpPill');
+      const diffPill = document.getElementById('dockDiffPill');
+
+      jardPill.style.display = st.hasJard ? 'inline-flex' : 'none';
+      document.getElementById('dockJardTotal').textContent = fmtUsd(st.jardTotal);
+
+      erpPill.style.display = st.hasErp ? 'inline-flex' : 'none';
+      document.getElementById('dockErpTotal').textContent = fmtUsd(st.erpTotal);
+
+      diffPill.classList.remove('eq', 'erp-hi', 'jard-hi');
+      if (st.hasBoth) {
+        diffPill.style.display = 'inline-flex';
+        const sign = st.diff > 0.001 ? '+' : '';
+        document.getElementById('dockDiffVal').textContent = Math.abs(st.diff) < 0.001 ? '=$0' : (sign + fmtUsd(st.diff));
+        if (Math.abs(st.diff) < 0.001) diffPill.classList.add('eq');
+        else if (st.diff > 0) diffPill.classList.add('erp-hi');
+        else diffPill.classList.add('jard-hi');
+      } else {
+        diffPill.style.display = 'none';
+      }
+
+      if (document.getElementById('iosSheet').classList.contains('open')) {
+        syncShareSheetContent();
+      }
+
+      const body = document.getElementById('dockBody');
+      body.innerHTML = '';
+      st.entries.forEach(({ item, qty }) => {
+        const chip = document.createElement('div');
+        chip.className = 'sel-chip';
+        const lineTotal = item.price * qty;
+        const srcCls = item.src === 'jard' ? 'sel-chip-src is-jard' : 'sel-chip-src is-erp';
+        const srcLbl = item.src === 'jard' ? 'جەرد' : 'ERP2';
+        chip.innerHTML = `
+          <span class="${srcCls}">${srcLbl}</span>
+          <span class="sel-chip-code">${escapeHtml(item.code)}</span>
+          <span class="sel-chip-price">${fmtUsd(lineTotal)}</span>
+          <span class="qty-stepper">
+            <button class="qty-btn" onclick="changeQty('${item.uid}', -1)">−</button>
+            <span class="qty-num">${qty}</span>
+            <button class="qty-btn" onclick="changeQty('${item.uid}', 1)">+</button>
+          </span>
+          <button class="rm-btn" title="لابردن" onclick="removeItem('${item.uid}')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        `;
+        body.appendChild(chip);
+      });
+    }
+
+    function buildComparisonText(recipientName = '') {
+      const st = computeDockStats();
+      const now = new Date().toLocaleString('en-GB', {
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit'
+      });
+
+      const lines = [];
+      lines.push(`📊 *ڕاپۆرتی بەراوردی نرخی جەرد و ERP2*`);
+      if (recipientName) lines.push(`👤 *بۆ:* ${recipientName}`);
+      lines.push(`📅 *بەروار:* ${now}`);
+      lines.push(`━━━━━━━━━━━━━━━`);
+
+      if (st.hasJard) {
+        const jCode = buildSmartTashkilaCode(st.jardEntries);
+        lines.push(`📦 *بەشی جەرد (${st.jardQty} پارچە):*`);
+        lines.push(`کۆد: ${jCode}`);
+        st.jardEntries.forEach((e, i) => {
+          const lt = e.item.price * e.qty;
+          lines.push(`  ${i + 1}. ${e.item.code}${e.qty > 1 ? ' ×' + e.qty : ''} — ${fmtUsd(lt)}`);
+        });
+        lines.push(`🔵 *کۆی گشتی جەرد:* ${fmtUsd(st.jardTotal)}`);
+        lines.push(``);
+      }
+
+      if (st.hasErp) {
+        const eCode = buildSmartTashkilaCode(st.erpEntries);
+        lines.push(`✨ *بەشی ERP2 (${st.erpQty} پارچە):*`);
+        lines.push(`کۆد: ${eCode}`);
+        st.erpEntries.forEach((e, i) => {
+          const lt = e.item.price * e.qty;
+          lines.push(`  ${i + 1}. ${e.item.code}${e.qty > 1 ? ' ×' + e.qty : ''} — ${fmtUsd(lt)}`);
+        });
+        lines.push(`🟣 *کۆی گشتی ERP2:* ${fmtUsd(st.erpTotal)}`);
+        lines.push(``);
+      }
+
+      lines.push(`━━━━━━━━━━━━━━━`);
+      if (st.hasJard) lines.push(`🔵 کۆی جەرد: *${fmtUsd(st.jardTotal)}*`);
+      if (st.hasErp) lines.push(`🟣 کۆی ERP2: *${fmtUsd(st.erpTotal)}*`);
+      if (st.hasBoth) {
+        const sign = st.diff > 0.001 ? '+' : '';
+        lines.push(`⚖️ جیاوازی (ERP2 - جەرد): *${sign}${fmtUsd(st.diff)}*`);
+      }
+      lines.push(`📌 ${st.verdict}`);
+      return lines.join('\n');
+    }
+
+    // 100% Offline High-Res iOS Receipt-Style PNG Generator (Split VS Card on Top!)
+    function generateComparisonImageBlob(recipientLabel = '') {
+      const st = computeDockStats();
+      const now = new Date().toLocaleString('en-GB', {
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit'
+      });
+
+      const W = 920;
+      const OUTER = 28;
+      const PAD = 54;
+      const ROW_H = 44;
+      const SEC_HDR_H = 42;
+      const TABLE_HDR_H = 38;
+
+      let H = OUTER * 2 + 100 + 165; // header + top Split VS card + verdict
+      if (st.hasJard) H += SEC_HDR_H + TABLE_HDR_H + st.jardEntries.length * ROW_H + 26;
+      if (st.hasErp) H += SEC_HDR_H + TABLE_HDR_H + st.erpEntries.length * ROW_H + 26;
+      H += 46; // footer
+
+      const scale = 2;
+      const canvas = document.createElement('canvas');
+      canvas.width = W * scale;
+      canvas.height = H * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(scale, scale);
+
+      const fontBase = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Tahoma, Arial, sans-serif';
+
+      function roundRect(x, y, w, h, r, fill, stroke, lw = 1.5) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+      }
+
+      // iOS System Gray Background
+      ctx.fillStyle = '#F2F2F7';
+      ctx.fillRect(0, 0, W, H);
+
+      // Main White Rounded Card
+      ctx.save();
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.08)';
+      ctx.shadowBlur = 24;
+      ctx.shadowOffsetY = 8;
+      roundRect(OUTER, OUTER, W - OUTER * 2, H - OUTER * 2, 26, '#FFFFFF', null);
+      ctx.restore();
+
+      // Header inside card
+      let y = OUTER + 36;
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#1C1C1E';
+      ctx.font = `800 25px ${fontBase}`;
+      ctx.fillText('ڕاپۆرتی بەراوردی نرخی جەرد و ERP2', W - PAD, y + 12);
+
+      ctx.fillStyle = '#8E8E93';
+      ctx.font = `600 14px ${fontBase}`;
+      const metaText = recipientLabel ? `بۆ: ${recipientLabel}   •   ${now}` : now;
+      ctx.fillText(metaText, W - PAD, y + 40);
+
+      // Divider
+      y += 60;
+      ctx.strokeStyle = '#E5E5EA';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(PAD, y);
+      ctx.lineTo(W - PAD, y);
+      ctx.stroke();
+
+      y += 20;
+
+      // === TOP SPLIT VS COMPARISON CARD ===
+      const innerW = W - PAD * 2;
+      const halfW = (innerW - 14) / 2;
+      const boxH = 92;
+
+      // Right box: Jard (RTL)
+      const rx = W - PAD - halfW;
+      roundRect(rx, y, halfW, boxH, 16, '#EBF5FF', '#BFDBFE', 1.2);
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#0066D6';
+      ctx.font = `800 14px ${fontBase}`;
+      ctx.fillText(`کۆی گشتی جەرد (${st.jardQty} پارچە)`, rx + halfW / 2, y + 28);
+      ctx.direction = 'ltr';
+      ctx.fillStyle = '#1C1C1E';
+      ctx.font = `900 30px ${fontBase}`;
+      ctx.fillText(st.hasJard ? fmtUsd(st.jardTotal) : '—', rx + halfW / 2, y + 68);
+
+      // Left box: ERP2
+      const lx = PAD;
+      roundRect(lx, y, halfW, boxH, 16, '#F5EEFD', '#DDD6FE', 1.2);
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#8944AB';
+      ctx.font = `800 14px ${fontBase}`;
+      ctx.fillText(`کۆی گشتی ERP2 (${st.erpQty} پارچە)`, lx + halfW / 2, y + 28);
+      ctx.direction = 'ltr';
+      ctx.fillStyle = '#1C1C1E';
+      ctx.font = `900 30px ${fontBase}`;
+      ctx.fillText(st.hasErp ? fmtUsd(st.erpTotal) : '—', lx + halfW / 2, y + 68);
+
+      // Center Diff Pill overlapping middle
+      const pillW = 132, pillH = 34;
+      const px = (W - pillW) / 2;
+      const py = y + (boxH - pillH) / 2;
+      const pillBg = !st.hasBoth ? '#1C1C1E' : (Math.abs(st.diff) < 0.001 ? '#34C759' : (st.diff > 0 ? '#FF3B30' : '#34C759'));
+      const pillTxt = !st.hasBoth ? 'VS' : (Math.abs(st.diff) < 0.001 ? 'یەکسان' : ((st.diff > 0 ? '+' : '') + fmtUsd(st.diff)));
+      roundRect(px, py, pillW, pillH, 17, pillBg, '#FFFFFF', 4);
+      ctx.direction = 'ltr';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `900 14.5px ${fontBase}`;
+      ctx.fillText(pillTxt, W / 2, py + 22);
+
+      y += boxH + 12;
+
+      // Verdict Pill
+      roundRect(PAD, y, innerW, 38, 12, '#F2F2F7', null);
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#3C3C43';
+      ctx.font = `700 14px ${fontBase}`;
+      ctx.fillText(st.verdict, W / 2, y + 24);
+
+      y += 58;
+
+      // === ITEMS TABLES ===
+      function drawSectionTable(title, entries, total, accentBg, accentColor) {
+        roundRect(PAD, y, innerW, SEC_HDR_H - 6, 11, accentBg, null);
+        ctx.direction = 'rtl';
+        ctx.textAlign = 'right';
+        ctx.fillStyle = accentColor;
+        ctx.font = `800 15.5px ${fontBase}`;
+        ctx.fillText(title, W - PAD - 14, y + 23);
+
+        ctx.direction = 'ltr';
+        ctx.textAlign = 'left';
+        ctx.font = `900 15.5px ${fontBase}`;
+        ctx.fillText(fmtUsd(total), PAD + 14, y + 23);
+        y += SEC_HDR_H;
+
+        roundRect(PAD, y, innerW, TABLE_HDR_H, 9, '#1C1C1E', null);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `700 13px ${fontBase}`;
+        ctx.direction = 'rtl';
+        ctx.textAlign = 'right';
+        ctx.fillText('#', W - PAD - 16, y + 24);
+        ctx.fillText('کۆد / مۆدێل', W - PAD - 52, y + 24);
+        ctx.fillText('ناو / وەسف', W - PAD - 235, y + 24);
+        ctx.textAlign = 'center';
+        ctx.fillText('بڕ', PAD + 200, y + 24);
+        ctx.fillText('نرخی تاک', PAD + 130, y + 24);
+        ctx.fillText('کۆ', PAD + 52, y + 24);
+        y += TABLE_HDR_H;
+
+        entries.forEach((e, idx) => {
+          if (idx % 2 === 1) {
+            ctx.fillStyle = '#FAFAFC';
+            ctx.fillRect(PAD, y, innerW, ROW_H);
+          }
+          ctx.strokeStyle = '#E5E5EA';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(PAD, y + ROW_H);
+          ctx.lineTo(W - PAD, y + ROW_H);
+          ctx.stroke();
+
+          ctx.fillStyle = '#8E8E93';
+          ctx.font = `700 13px ${fontBase}`;
+          ctx.direction = 'rtl';
+          ctx.textAlign = 'right';
+          ctx.fillText(String(idx + 1), W - PAD - 16, y + 27);
+
+          ctx.fillStyle = '#1C1C1E';
+          ctx.font = `800 14px ui-monospace, Menlo, monospace`;
+          ctx.fillText(String(e.item.code).slice(0, 22), W - PAD - 52, y + 27);
+
+          ctx.fillStyle = '#636366';
+          ctx.font = `600 13px ${fontBase}`;
+          const nm = String(e.item.name || '-');
+          ctx.fillText(nm.length > 32 ? nm.slice(0, 31) + '…' : nm, W - PAD - 235, y + 27);
+
+          ctx.direction = 'ltr';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#1C1C1E';
+          ctx.font = `800 13.5px ${fontBase}`;
+          ctx.fillText('×' + e.qty, PAD + 200, y + 27);
+
+          ctx.fillStyle = '#636366';
+          ctx.font = `700 13.5px ${fontBase}`;
+          ctx.fillText(fmtUsd(e.item.price), PAD + 130, y + 27);
+
+          ctx.fillStyle = accentColor;
+          ctx.font = `900 14.5px ${fontBase}`;
+          ctx.fillText(fmtUsd(e.item.price * e.qty), PAD + 52, y + 27);
+
+          y += ROW_H;
+        });
+
+        y += 26;
+      }
+
+      if (st.hasJard) {
+        drawSectionTable(`بەشی جەرد (${st.jardQty} پارچە)`, st.jardEntries, st.jardTotal, '#EBF5FF', '#0066D6');
+      }
+      if (st.hasErp) {
+        drawSectionTable(`بەشی ERP2 (${st.erpQty} پارچە)`, st.erpEntries, st.erpTotal, '#F5EEFD', '#8944AB');
+      }
+
+      // Footer
+      ctx.fillStyle = '#AEAEB2';
+      ctx.font = `600 12px ${fontBase}`;
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'right';
+      ctx.fillText('Jard & ERP2 • سیستەمی بەراوردی نرخ', W - PAD, H - OUTER - 16);
+      ctx.direction = 'ltr';
+      ctx.textAlign = 'left';
+      ctx.fillText(now, PAD, H - OUTER - 16);
+
+      return new Promise((resolve) => canvas.toBlob(resolve, 'image/png', 1.0));
+    }
+
+    function downloadPngBlob(blob, prefix = 'jard-erp-comparison') {
+      const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${prefix}-${stamp}.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+
+    async function handleSaveImage(recipientLabel = '') {
+      if (selectedMap.size === 0) return;
+      const blob = await generateComparisonImageBlob(recipientLabel);
+      downloadPngBlob(blob);
+      closeShareSheet();
+      showToast('وێنەی بەراوردەکە خەزن کرا ✓');
+    }
+
+    async function handleSendWhatsApp(phone, recipientName) {
+      if (selectedMap.size === 0) return;
+      const text = buildComparisonText(recipientName);
+      const autoChk = document.getElementById('autoSaveImgChk');
+      if (autoChk && autoChk.checked) {
+        const blob = await generateComparisonImageBlob(recipientName);
+        downloadPngBlob(blob, 'jard-erp-' + (phone === WA_PHONES.darko ? 'darko' : 'idara'));
+      }
+      closeShareSheet();
+      const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+      window.open(waUrl, '_blank');
+      showToast(`ئامادەکرا بۆ ${recipientName}`);
+    }
+
+    async function handleNativeShare() {
+      if (selectedMap.size === 0) return;
+      try {
+        const blob = await generateComparisonImageBlob();
+        const file = new File([blob], 'jard-erp-comparison.png', { type: 'image/png' });
+        const text = buildComparisonText();
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          closeShareSheet();
+          await navigator.share({ title: 'بەراوردی جەرد و ERP2', text, files: [file] });
+        } else {
+          await handleSaveImage();
+        }
+      } catch (e) {
+        if (e.name !== 'AbortError') showToast('کێشە لە ناردن');
+      }
+    }
+
+    window.copyItem = function(uid) {
+      const it = getItemByUid(uid);
+      let txt = `${it.code} | ${it.name} | $${it.price.toLocaleString()}`;
+      if (it.src === 'jard') txt += ` | گشتی: ${it.qty} (هوانە:${it.hw}، ئاشڵی:${it.ash}، شۆوڕووم:${it.sr})`;
+      navigator.clipboard?.writeText(txt);
+      showToast('کۆپی کرا: $' + it.price.toLocaleString());
+    };
+
+    document.getElementById('openShareSheetBtn').addEventListener('click', openShareSheet);
+    document.getElementById('closeShareSheetBtn').addEventListener('click', closeShareSheet);
+    document.getElementById('iosBackdrop').addEventListener('click', closeShareSheet);
+
+    document.getElementById('copyTashkilaBtn').addEventListener('click', () => {
+      const txt = buildComparisonText();
+      navigator.clipboard?.writeText(txt);
+      closeShareSheet();
+      showToast('نووسینی بەراوردەکە کۆپی کرا ✓');
+    });
+
+    document.getElementById('sendDarkoBtn').addEventListener('click', () => handleSendWhatsApp(WA_PHONES.darko, 'کاک دارکۆ'));
+    document.getElementById('sendAdminBtn').addEventListener('click', () => handleSendWhatsApp(WA_PHONES.admin, 'ئیدارە'));
+    document.getElementById('saveImgBtn').addEventListener('click', () => handleSaveImage(''));
+    document.getElementById('nativeShareBtn').addEventListener('click', handleNativeShare);
+    if (navigator.share && navigator.canShare) {
+      document.getElementById('nativeShareBtn').style.display = 'flex';
+    }
+
+    document.getElementById('toggleDockBtn').addEventListener('click', () => {
+      const card = document.getElementById('dockCard');
+      card.classList.toggle('collapsed');
+      const icon = document.getElementById('chevronIcon');
+      icon.style.transform = card.classList.contains('collapsed') ? 'rotate(180deg)' : 'rotate(0deg)';
+    });
+
+    document.getElementById('clearDockBtn').addEventListener('click', () => {
+      const keys = Array.from(selectedMap.keys());
+      selectedMap.clear();
+      keys.forEach(syncCardHighlight);
+      renderDock();
+    });
+
+    // Listeners
+    let debounceTimer;
+    searchInput.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(runSearch, 130);
+    });
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { clearTimeout(debounceTimer); runSearch(); searchInput.blur(); }
+    });
+    searchBtn.addEventListener('click', () => { clearTimeout(debounceTimer); runSearch(); });
+    clearBtn.addEventListener('click', () => { searchInput.value = ''; runSearch(); searchInput.focus(); });
+    loadMoreJardBtn.addEventListener('click', renderMoreJard);
+    loadMoreErpBtn.addEventListener('click', renderMoreErp);
+
+    inStockBtn.addEventListener('click', () => {
+      inStockOnly = !inStockOnly;
+      inStockBtn.classList.toggle('stock-active', inStockOnly);
+      stockFilterPill.style.display = inStockOnly ? 'inline-flex' : 'none';
+      if (searchInput.value.trim()) runSearch();
+      showToast(inStockOnly ? 'جەرد: تەنها ئایتمە عەدەددارەکان' : 'جەرد: هەموو ئایتمەکان');
+    });
+
+    sortBtn.addEventListener('click', () => {
+      sortAsc = !sortAsc;
+      sortBadge.textContent = sortAsc ? 'A → Z' : 'Z → A';
+      sortBtn.title = sortAsc ? 'ڕیزکردن A → Z' : 'ڕیزکردن Z → A';
+      if (searchInput.value.trim()) runSearch();
+      showToast(sortAsc ? 'ڕیزکردن: A → Z' : 'ڕیزکردن: Z → A');
+    });
+
+    hideZeroBtn.addEventListener('click', () => {
+      hideZero = !hideZero;
+      hideZeroBtn.classList.toggle('active', hideZero);
+      if (searchInput.value.trim()) runSearch();
+      showToast(hideZero ? 'نرخە سفرەکان ($0) شاردرایەوە' : 'هەموو نرخەکان پیشان دەدرێن');
+    });
+
+    exactBtn.addEventListener('click', () => {
+      exactMode = !exactMode;
+      exactBtn.classList.toggle('active', exactMode);
+      if (searchInput.value.trim()) runSearch();
+      showToast(exactMode ? 'گەڕانی وردی کۆد چالاککرا' : 'گەڕانی گشتی چالاککرا');
+    });
+
+    function updateNet() {
+      statusDot.style.background = navigator.onLine ? '#059669' : '#D97706';
+    }
+    window.addEventListener('online', updateNet);
+    window.addEventListener('offline', updateNet);
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const btn = document.getElementById('installBtn');
+      btn.style.display = 'inline-flex';
+      btn.onclick = async () => {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        btn.style.display = 'none';
+      };
+    });
+
+    
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+    Promise.all([
+      fetch('./jard.json').then(r => r.json()),
+      fetch('./erp.json').then(r => r.json())
+    ])
+    .then(([jRows, eRows]) => initData(jRows, eRows))
+    .catch(() => { document.getElementById('welcomeTitle').textContent = 'هەڵە لە بارکردنی داتا'; });
+
+  </script>
+</body>
+</html>
